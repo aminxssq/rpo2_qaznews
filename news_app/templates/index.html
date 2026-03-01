@@ -1,0 +1,51 @@
+ {% extends 'base.html' %}
+{% block title %}Home page{% endblock %}
+
+{% block content %}
+  <section class="hot-news">
+            <div class="container-fluid">
+                <h1>Hot news today</h1>
+                <div class="hot-news-grid">
+                    {% for hot_post in hot_posts %}
+                    <a href="#" clas="hot-news-card"
+                    style="background: linear-gradient(rgba(0,0,0,0.33), rgba(0,0,0,0.33)), url('{{ hot_post.image_url }}'); background-size: cover;">
+                        <h3>{{ hot_post.title|truncatewords:7}}</h3>
+                        <span>{{ hot_post.created_at|date:"d.m.Y"}}</span>
+                    </a>
+                    {% endfor %}
+                    </div>
+            </div>
+        </section>
+        <section class="news-block">
+            <div class="container-fluid">
+                <div class="news-block_content">
+                    <h3>All news</h3>
+                    {% for post in posts %}
+                    <div class="news-block_card">
+                    <img src="{{ post.image_url }}" alt="{{ post.title }}" class="news-block_img">
+                        <div class="news-block_info">
+                            <h3>{{ post.title|truncatewords:5 }}</h3>
+                            <span>{{ post.created_at|date:"d.m.Y" }}</span>
+                            <a href="#">#{{ post.category.name }}</a>
+                            <p>{{ post.description|truncatewords:30 }}</p>
+                            <a href="{% url 'read_news_page' pk=post.pk %}">READ</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="news-block_adv">
+                    <h3>Advertising</h3>
+                    <div class="news-adv_card">
+                        <img src="https://avatars.mds.yandex.net/get-direct/4883704/xPmRepZCC8TyvVS20k1m-g/x150" alt="" class="news-adv_img">
+                        <img src="https://avatars.mds.yandex.net/get-yabs_performance/8326747/hatd31c993dc9474f973a343ea84385fa7b/big" alt="" class="news-adv_img">
+                        <img src="https://avatars.mds.yandex.net/get-direct/5261309/ERm_E7JxpzK7CnETi2d0rA/x150" alt="" class="news-adv_img">
+                        <img src="https://avatars.mds.yandex.net/get-direct/5220055/Ah9KF9SLp2XFAWAJD_uv4A/x450" alt="" class="news-adv_img">
+
+                    </div>
+                </div>
+            </div>
+            <center>
+            <a href="{% url 'all_news_page' %}" class="primary-text">See all</a>
+            </center>
+        </section>
+  {% endblock %}
